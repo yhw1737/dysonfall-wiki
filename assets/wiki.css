@@ -30,7 +30,7 @@ a { color: var(--mint); text-underline-offset: 3px; }
 .search li small { display: block; color: var(--dim); line-height: 1.4; }
 
 /* 왼쪽 목록 */
-.deck { display: grid; grid-template-columns: 208px minmax(0, 1fr); max-width: 1320px; }
+.deck { display: grid; grid-template-columns: 208px minmax(0, 1fr); }
 .nav { position: sticky; top: 56px; align-self: start; height: calc(100vh - 56px); overflow: auto; padding: 20px 0 40px 20px; border-right: 1px solid var(--key); }
 .nav h2 { margin: 20px 0 6px; font: 11px/1.4 var(--pixel); color: var(--dim); }
 .nav h2:first-child { margin-top: 0; }

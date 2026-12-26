@@ -3,7 +3,7 @@
   pages:
     - { name: 시작, path: start }
     - { name: 조종, path: piloting }
-    - { name: 친구와 하기, path: together }
+    - { name: 함께, path: together }
 - name: 배
   pages:
     - { name: 배의 등급, path: ships }
