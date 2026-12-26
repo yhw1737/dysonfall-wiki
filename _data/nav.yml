@@ -1,0 +1,26 @@
+# 왼쪽 목록과 첫 화면의 칸. 적힌 차례대로 나온다. path는 파일 이름과 같다 (start -> start.md)
+- name: 안내
+  pages:
+    - { name: 시작, path: start }
+    - { name: 조종, path: piloting }
+    - { name: 친구와 하기, path: together }
+- name: 배
+  pages:
+    - { name: 배의 등급, path: ships }
+    - { name: 부품, path: parts }
+    - { name: 승무원, path: crew }
+- name: 우주
+  pages:
+    - { name: 섬, path: islands }
+    - { name: 행성, path: planets }
+    - { name: 종족, path: species }
+    - { name: 세력, path: factions }
+- name: 살림
+  pages:
+    - { name: 자원, path: resources }
+    - { name: 제작, path: crafting }
+    - { name: 의뢰, path: contracts }
+- name: 기록
+  pages:
+    - { name: 세계관, path: lore }
+    - { name: 바뀐 점, path: changes }

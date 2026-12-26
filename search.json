@@ -1,0 +1,6 @@
+---
+layout: null
+---
+[{% assign first = true %}{% for one in site.pages %}{% if one.title and one.layout == 'page' %}{% unless first %},{% endunless %}{% assign first = false %}
+{"title":{{ one.title | jsonify }},"url":{{ one.url | relative_url | jsonify }},"text":{{ one.content | markdownify | strip_html | normalize_whitespace | jsonify }}}{% endif %}{% endfor %}
+]
