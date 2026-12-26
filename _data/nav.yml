@@ -23,4 +23,6 @@
 - name: 기록
   pages:
     - { name: 세계관, path: lore }
+    - { name: 무너진 스웜, path: collapse }
+    - { name: 흑철, path: blackiron }
     - { name: 바뀐 점, path: changes }
