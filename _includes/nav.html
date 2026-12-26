@@ -1,10 +1,10 @@
-<nav id="nav" class="nav" aria-label="목록">
+<nav id="nav" class="nav" aria-label="{{ w.menu }}">
   {% for group in navs %}
-  <h2>{{ group.name }}</h2>
+  <h2>{% if tongue == "/en" %}{{ group.en }}{% else %}{{ group.name }}{% endif %}</h2>
   <ul>
     {% for one in group.pages %}
-    {% assign url = one.path | prepend: '/' | append: '/' | prepend: root %}
-    <li><a href="{{ url | relative_url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ one.name }}</a></li>
+    {% assign url = one.path | prepend: '/' | append: '/' | prepend: base %}
+    <li><a href="{{ url | relative_url }}"{% if page.url == url %} aria-current="page"{% endif %}>{% if tongue == "/en" %}{{ one.en }}{% else %}{{ one.name }}{% endif %}</a></li>
     {% endfor %}
   </ul>
   {% endfor %}

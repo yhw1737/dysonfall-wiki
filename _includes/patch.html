@@ -1,5 +1,7 @@
-{% comment %}이 쪽이 어느 패치의 것인지. ver 패치, root 앞에 붙는 주소, navs 목록, path 패치를 뺀 주소{% endcomment %}
+{% comment %}이 쪽이 어느 패치, 어느 말의 것인지. ver 패치, root 패치의 주소, tongue 말의 주소, base 둘을 이은 주소, navs 목록, w 화면의 말, path 패치와 말을 뺀 주소{% endcomment %}
 {% assign newest = site.data.patches.first.version %}{% assign ver = newest %}{% assign root = '' %}{% assign navs = site.data.nav %}
 {% assign seg = page.url | split: '/' %}
 {% for one in site.data.patches %}{% if seg[1] == one.version %}{% assign ver = one.version %}{% assign root = one.version | prepend: '/' %}{% assign key = ver | replace: '.', '-' | prepend: 'v' %}{% assign navs = site.data.navs[key] %}{% endif %}{% endfor %}
 {% assign path = page.url %}{% if root != '' %}{% assign path = page.url | remove_first: root %}{% endif %}
+{% assign tongue = '' %}{% assign w = site.data.words.ko %}{% assign head = path | slice: 0, 4 %}{% if head == '/en/' %}{% assign tongue = '/en' %}{% assign w = site.data.words.en %}{% assign path = path | remove_first: '/en' %}{% endif %}
+{% assign base = root | append: tongue %}

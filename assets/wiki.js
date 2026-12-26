@@ -54,7 +54,7 @@ find.addEventListener("input", async () => {
     row.append(link);
     return row;
   }));
-  if (word && !hits.length) found.replaceChildren(Object.assign(document.createElement("li"), { textContent: "결과 없음" }));
+  if (word && !hits.length) found.replaceChildren(Object.assign(document.createElement("li"), { textContent: document.body.dataset.none }));
   found.hidden = !word;
 });
 document.addEventListener("click", (e) => { if (!e.target.closest(".search")) found.hidden = true; });

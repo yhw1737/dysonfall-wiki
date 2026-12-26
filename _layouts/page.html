@@ -5,8 +5,8 @@ layout: base
 <div class="sheet">
   <article>
     <p class="crumb">
-      <a href="{{ '/' | prepend: root | relative_url }}">위키</a>
-      {% for group in navs %}{% for one in group.pages %}{% assign url = one.path | prepend: '/' | append: '/' | prepend: root %}{% if page.url == url %} › {{ group.name }}{% endif %}{% endfor %}{% endfor %}
+      <a href="{{ '/' | prepend: base | relative_url }}">{{ w.wiki }}</a>
+      {% for group in navs %}{% for one in group.pages %}{% assign url = one.path | prepend: '/' | append: '/' | prepend: base %}{% if page.url == url %} › {% if tongue == "/en" %}{{ group.en }}{% else %}{{ group.name }}{% endif %}{% endif %}{% endfor %}{% endfor %}
     </p>
     <h1>{{ page.title }}</h1>
     {% if page.facts %}
@@ -15,7 +15,7 @@ layout: base
       <dl>{% for fact in page.facts %}<div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] }}</dd></div>{% endfor %}</dl>
     </aside>
     {% endif %}
-    {% if body == '' %}<p class="soon">준비 중</p>{% else %}<div class="body">{{ body }}</div>{% endif %}
+    {% if body == '' %}<p class="soon">{{ w.soon }}</p>{% else %}<div class="body">{{ body }}</div>{% endif %}
   </article>
-  <aside class="toc" aria-label="차례" hidden><h2>차례</h2><ol></ol></aside>
+  <aside class="toc" aria-label="{{ w.toc }}" hidden><h2>{{ w.toc }}</h2><ol></ol></aside>
 </div>

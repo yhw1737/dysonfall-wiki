@@ -1,38 +1,41 @@
 {% include patch.html %}<!DOCTYPE html>
-<html lang="ko">
+<html lang="{{ w.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#151613">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{% if root != "" %}{{ ver }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{% if root != "" %}{{ ver }} · {% endif %}{{ w.site }}</title>
   {% if page.summary %}<meta name="description" content="{{ page.summary | escape }}">{% endif %}
   {% if root != '' %}<meta name="robots" content="noindex">{% endif %}
   <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/wiki.css' | relative_url }}">
   <script src="{{ '/assets/wiki.js' | relative_url }}" defer></script>
+  {% assign far = "/en" %}{% if tongue == "/en" %}{% assign far = "" %}{% endif %}{% assign over = path | prepend: far | prepend: root %}{% assign twin = site.pages | where: "url", over %}{% if twin.size == 0 %}{% assign over = "/" | prepend: far | prepend: root %}{% else %}<link rel="alternate" hreflang="{{ w.otherlang }}" href="{{ over | absolute_url }}">
+  <link rel="alternate" hreflang="{{ w.lang }}" href="{{ page.url | absolute_url }}">{% endif %}
 </head>
-<body data-index="{{ '/search.json' | prepend: root | relative_url }}">
-  <a class="skip" href="#main">본문</a>
+<body data-none="{{ w.none }}" data-index="{{ '/search.json' | prepend: base | relative_url }}">
+  <a class="skip" href="#main">{{ w.main }}</a>
   <header class="bar">
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="목록">≡</button>
-    <a class="brand" href="{{ '/' | prepend: root | relative_url }}">다이슨폴 <span>위키</span></a>
-    <select id="patch" aria-label="패치" autocomplete="off">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="{{ w.menu }}">≡</button>
+    <a class="brand" href="{{ '/' | prepend: base | relative_url }}">{{ w.game }} <span>{{ w.wiki }}</span></a>
+    <select id="patch" aria-label="{{ w.patch }}" autocomplete="off">
       {% for one in site.data.patches %}
       {% assign there = '' %}{% unless forloop.first %}{% assign there = one.version | prepend: '/' %}{% endunless %}
-      {% assign same = path | prepend: there %}{% assign twin = site.pages | where: 'url', same %}{% if twin.size == 0 or path == '/404.html' %}{% assign same = there | append: '/' %}{% endif %}
-      <option value="{{ same | relative_url }}"{% if one.version == ver %} selected{% endif %}>{{ one.version }}{% if forloop.first %} · 지금{% endif %}</option>
+      {% assign there = there | append: tongue %}{% assign same = path | prepend: there %}{% assign twin = site.pages | where: 'url', same %}{% if twin.size == 0 or path == '/404.html' %}{% assign same = there | append: '/' %}{% endif %}
+      <option value="{{ same | relative_url }}"{% if one.version == ver %} selected{% endif %}>{{ one.version }}{% if forloop.first %} · {{ w.now }}{% endif %}</option>
       {% endfor %}
     </select>
+    <a class="lang" href="{{ over | relative_url }}" lang="{{ w.otherlang }}" hreflang="{{ w.otherlang }}" aria-label="{{ w.othername }}">{{ w.other }}</a>
     <div class="search" role="search">
-      <input id="find" type="search" placeholder="검색" aria-label="검색" autocomplete="off">
+      <input id="find" type="search" placeholder="{{ w.find }}" aria-label="{{ w.find }}" autocomplete="off">
       <ol id="found" hidden></ol>
     </div>
   </header>
   <div class="deck">
     {% include nav.html %}
     <main id="main">
-      {% if root != '' %}<p class="past">지난 패치 {{ ver }} · <a href="{{ '/' | relative_url }}" data-newest>지금 {{ newest }}</a></p>{% endif %}
+      {% if root != '' %}<p class="past">{{ w.past }} {{ ver }} · <a href="{{ '/' | prepend: tongue | relative_url }}" data-newest>{{ w.now | capitalize }} {{ newest }}</a></p>{% endif %}
       {{ content }}
     </main>
   </div>
