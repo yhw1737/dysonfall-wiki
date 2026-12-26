@@ -1,0 +1,5 @@
+{% comment %}이 쪽이 어느 패치의 것인지. ver 패치, root 앞에 붙는 주소, navs 목록, path 패치를 뺀 주소{% endcomment %}
+{% assign newest = site.data.patches.first.version %}{% assign ver = newest %}{% assign root = '' %}{% assign navs = site.data.nav %}
+{% assign seg = page.url | split: '/' %}
+{% for one in site.data.patches %}{% if seg[1] == one.version %}{% assign ver = one.version %}{% assign root = one.version | prepend: '/' %}{% assign key = ver | replace: '.', '-' | prepend: 'v' %}{% assign navs = site.data.navs[key] %}{% endif %}{% endfor %}
+{% assign path = page.url %}{% if root != '' %}{% assign path = page.url | remove_first: root %}{% endif %}

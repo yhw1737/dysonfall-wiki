@@ -1,12 +1,12 @@
 ---
 layout: base
 ---
-{% assign body = content | strip %}
+{% include patch.html %}{% assign body = content | strip %}
 <div class="sheet">
   <article>
     <p class="crumb">
-      <a href="{{ '/' | relative_url }}">위키</a>
-      {% for group in site.data.nav %}{% for one in group.pages %}{% assign url = one.path | prepend: '/' | append: '/' %}{% if page.url == url %} › {{ group.name }}{% endif %}{% endfor %}{% endfor %}
+      <a href="{{ '/' | prepend: root | relative_url }}">위키</a>
+      {% for group in navs %}{% for one in group.pages %}{% assign url = one.path | prepend: '/' | append: '/' | prepend: root %}{% if page.url == url %} › {{ group.name }}{% endif %}{% endfor %}{% endfor %}
     </p>
     <h1>{{ page.title }}</h1>
     {% if page.facts %}

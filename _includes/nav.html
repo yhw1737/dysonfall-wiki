@@ -1,9 +1,9 @@
 <nav id="nav" class="nav" aria-label="목록">
-  {% for group in site.data.nav %}
+  {% for group in navs %}
   <h2>{{ group.name }}</h2>
   <ul>
     {% for one in group.pages %}
-    {% assign url = one.path | prepend: '/' | append: '/' %}
+    {% assign url = one.path | prepend: '/' | append: '/' | prepend: root %}
     <li><a href="{{ url | relative_url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ one.name }}</a></li>
     {% endfor %}
   </ul>

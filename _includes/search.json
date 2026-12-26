@@ -1,0 +1,3 @@
+{% include patch.html %}[{% assign first = true %}{% for one in site.pages %}{% if one.title and one.layout == 'page' %}{% assign top = one.url | split: '/' %}{% assign its = '' %}{% for p in site.data.patches %}{% if top[1] == p.version %}{% assign its = p.version | prepend: '/' %}{% endif %}{% endfor %}{% if its == root %}{% unless first %},{% endunless %}{% assign first = false %}
+{"title":{{ one.title | jsonify }},"url":{{ one.url | relative_url | jsonify }},"text":{{ one.content | markdownify | strip_html | normalize_whitespace | jsonify }}}{% endif %}{% endif %}{% endfor %}
+]

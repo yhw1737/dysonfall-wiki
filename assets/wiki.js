@@ -28,6 +28,12 @@ for (const table of document.querySelectorAll(".body table")) {
   box.append(table);
 }
 
+// 패치 고르기. 같은 쪽의 그 패치 글로 간다
+const patch = document.getElementById("patch");
+patch.addEventListener("change", () => { location.href = patch.value; });
+const newest = document.querySelector("[data-newest]");
+if (newest) newest.href = patch.options[0].value;
+
 // 검색. 처음 누를 때 한 번만 받는다
 const find = document.getElementById("find");
 const found = document.getElementById("found");

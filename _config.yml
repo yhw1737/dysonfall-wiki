@@ -8,4 +8,4 @@ plugins:
 defaults:
   - scope: { path: "" }
     values: { layout: page }
-exclude: [README.md, template.md]
+exclude: [README.md, template.md, patch.sh]
