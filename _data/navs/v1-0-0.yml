@@ -1,0 +1,33 @@
+# 왼쪽 목록과 첫 화면의 칸. 적힌 차례대로 나온다. path는 파일 이름과 같다 (start -> start.md). 영어 쪽은 en/start.md이고 이름은 en에 적는다
+- name: 안내
+  en: Guide
+  pages:
+    - { name: 시작, en: Getting started, path: start }
+    - { name: 조종, en: Piloting, path: piloting }
+    - { name: 함께, en: Playing together, path: together }
+- name: 배
+  en: Ships
+  pages:
+    - { name: 배의 등급, en: Ship classes, path: ships }
+    - { name: 부품, en: Parts, path: parts }
+    - { name: 승무원, en: Crew, path: crew }
+- name: 우주
+  en: Space
+  pages:
+    - { name: 섬, en: Islands, path: islands }
+    - { name: 행성, en: Planets, path: planets }
+    - { name: 종족, en: Species, path: species }
+    - { name: 세력, en: Factions, path: factions }
+- name: 살림
+  en: Economy
+  pages:
+    - { name: 자원, en: Resources, path: resources }
+    - { name: 제작, en: Crafting, path: crafting }
+    - { name: 의뢰, en: Contracts, path: contracts }
+- name: 기록
+  en: Records
+  pages:
+    - { name: 세계관, en: Setting, path: lore }
+    - { name: 무너진 스웜, en: The fallen swarm, path: collapse }
+    - { name: 흑철, en: Blackiron, path: blackiron }
+    - { name: 바뀐 점, en: Changes, path: changes }

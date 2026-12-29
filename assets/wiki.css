@@ -106,6 +106,7 @@ code { padding: 1px 5px; background: var(--plate); }
   .facts { float: none; width: auto; margin: 0 0 24px; }
 }
 @media (max-width: 480px) {
+  .shop { display: none; }
   .bar { gap: 8px; }
   .brand { font-size: 20px; }
   #patch { width: 72px; }
