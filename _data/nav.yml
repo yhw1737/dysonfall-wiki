@@ -4,6 +4,8 @@
   pages:
     - { name: 시작, en: Getting started, path: start }
     - { name: 조종, en: Piloting, path: piloting }
+    - { name: 전투, en: Combat, path: combat }
+    - { name: 빛길과 등대, en: Lightways and beacons, path: voyage }
     - { name: 함께, en: Playing together, path: together }
 - name: 배
   en: Ships
