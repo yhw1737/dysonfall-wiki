@@ -1,3 +1,3 @@
 # 화면의 말. 쪽의 글은 .md 파일에, 목록의 이름은 nav.yml에 있다
-ko: { lang: ko, site: 다이슨폴 위키, game: 다이슨폴, wiki: 위키, main: 본문, menu: 목록, patch: 패치, now: 지금, past: 지난 패치, find: 검색, none: 결과 없음, toc: 차례, soon: 준비 중, other: EN, otherlang: en, othername: English }
-en: { lang: en, site: Dysonfall Wiki, game: Dysonfall, wiki: Wiki, main: Skip to content, menu: Menu, patch: Patch, now: current, past: Older patch, find: Search, none: No results, toc: Contents, soon: Coming soon, other: 한국어, otherlang: ko, othername: 한국어 }
+ko: { lang: ko, site: 다이슨폴 위키, game: 다이슨폴, wiki: 위키, main: 본문, menu: 목록, patch: 패치, now: 지금, past: 지난 패치, find: 검색, none: 결과 없음, toc: 차례, soon: 준비 중, steam: 스팀, other: EN, otherlang: en, othername: English }
+en: { lang: en, site: Dysonfall Wiki, game: Dysonfall, wiki: Wiki, main: Skip to content, menu: Menu, patch: Patch, now: current, past: Older patch, find: Search, none: No results, toc: Contents, soon: Coming soon, steam: Steam, other: 한국어, otherlang: ko, othername: 한국어 }

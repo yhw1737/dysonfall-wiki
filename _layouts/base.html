@@ -26,6 +26,7 @@
       <option value="{{ same | relative_url }}"{% if one.version == ver %} selected{% endif %}>{{ one.version }}{% if forloop.first %} · {{ w.now }}{% endif %}</option>
       {% endfor %}
     </select>
+    {% if site.steam %}<a class="lang" href="{{ site.steam }}" rel="noopener">{{ w.steam }}</a>{% endif %}
     <a class="lang" href="{{ over | relative_url }}" lang="{{ w.otherlang }}" hreflang="{{ w.otherlang }}" aria-label="{{ w.othername }}">{{ w.other }}</a>
     <div class="search" role="search">
       <input id="find" type="search" placeholder="{{ w.find }}" aria-label="{{ w.find }}" autocomplete="off">

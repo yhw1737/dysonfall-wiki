@@ -2,6 +2,8 @@ title: 다이슨폴 위키
 lang: ko
 timezone: Asia/Seoul
 permalink: pretty
+# 스팀 상점의 주소. 상점 페이지가 공개되면 앞의 #을 지운다. 그 전에는 스팀 첫 화면으로 튕기므로 단추를 숨긴다
+# steam: https://store.steampowered.com/app/4525130/
 markdown: kramdown
 plugins:
   - jekyll-sitemap

@@ -2,6 +2,7 @@
 <section class="hero">
   <canvas id="sky" width="320" height="96" aria-hidden="true"></canvas>
   <h1>{{ w.game }}</h1>
+  {% if site.steam %}<a class="steam" href="{{ site.steam }}" rel="noopener">{{ w.steam }}</a>{% endif %}
 </section>
 <div class="tiles">
   {% for group in navs %}
